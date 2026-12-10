@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Isabella Almaraz Photography</title>
+<meta name="description" content="Landscape, portrait and street photography by Isabella Almaraz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#about">Isabella Almaraz</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about">Home</a>
+      <a href="#work">Images</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about-band" id="about" aria-labelledby="about-h">
+    <h1 id="about-h" class="sr-only">Isabella Almaraz, photography</h1>
+    <img id="aboutImg" class="about-bg" width="2400" height="1000" alt="">
+  </section>
+
+  <section class="section wrap" id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h">My Photography</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter and sort photographs">
+        <label class="sel"><span>Subject</span><select id="fSubject"></select></label>
+        <label class="sel"><span>Date</span><select id="fDate"></select></label>
+        <label class="sel"><span>Film type</span><select id="fFilm"></select></label>
+        <label class="sel"><span>Sort by</span><select id="fSort">
+          <option value="custom">My order</option>
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="subject">Subject A–Z</option>
+          <option value="film">Film type A–Z</option>
+        </select></label>
+        <button type="button" class="reset" id="fReset" hidden="">Clear</button>
+      </div>
+    </div>
+    <div class="rail-bar">
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="tools">
+        <div class="view-toggle" role="group" aria-label="Layout">
+          <button type="button" class="vt" data-view="accordion" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M9 5v14M14 5v14M19 5v14"></path></svg>Accordion</button>
+          <button type="button" class="vt" data-view="grid" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>Grid</button>
+        </div>
+      <div class="steps">
+        <button type="button" class="step" id="railPrev" aria-label="Previous photograph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+        </button>
+        <button type="button" class="step" id="railNext" aria-label="Next photograph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+      </div>
+    </div>
+    <ul class="rail" id="grid" aria-label="Photographs, scroll sideways"></ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Isabella Almaraz</span>
+    <span>All photographs by Isabella Almaraz.</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden="">
+  <div class="lb-backdrop" id="lbBackdrop"></div>
+  <div class="lb-window" id="lbWindow" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-bar">
+      <h3 id="lbTitle"></h3>
+      <span class="lb-pos" id="lbPos"></span>
+      <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="lb-body">
+      <div class="lb-stage" id="lbStage">
+        <img id="lbImg" alt="">
+        <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photograph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+        </button>
+        <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photograph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+      <div class="lb-meta">
+        <p class="lb-note" id="lbNote"></p>
+        <dl id="lbExif"></dl>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
