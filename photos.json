@@ -1,39 +1,5 @@
 {
  "v": 1,
  "about": null,
- "items": [
-  {
-   "id": "pdad8502507cd1349",
-   "file": "images/3dca0215831189bd.jpg",
-   "w": 1800,
-   "h": 2400,
-   "t": "20CA2231 50A5 4C79 BFE8 B21751576B7B",
-   "c": "Landscape",
-   "d": "2026-12-01",
-   "film": "asdf",
-   "note": "this is just a test\n"
-  },
-  {
-   "id": "peb6c190fca62c4af",
-   "file": "images/526409cec9018533.jpg",
-   "w": 2400,
-   "h": 1591,
-   "t": "Place",
-   "c": "Portrait",
-   "d": "2026-12-10",
-   "film": "Digital",
-   "note": "This is some place"
-  },
-  {
-   "id": "pea207753c16034c4",
-   "file": "images/adfcd4fd8dfa2171.jpg",
-   "w": 2400,
-   "h": 1591,
-   "t": "B54CEAB9 A383 40FA A4E5 DE2BBE0B0F75",
-   "c": "Portrait",
-   "d": "2026-12-10",
-   "film": "Digital",
-   "note": ""
-  }
- ]
+ "items": []
 }
