@@ -3,6 +3,17 @@
  "about": "images/sample/about.svg",
  "items": [
   {
+   "id": "pdad8502507cd1349",
+   "file": "images/3dca0215831189bd.jpg",
+   "w": 1800,
+   "h": 2400,
+   "t": "20CA2231 50A5 4C79 BFE8 B21751576B7B",
+   "c": "Landscape",
+   "d": "2026-12-01",
+   "film": "asdf",
+   "note": "this is just a test\n"
+  },
+  {
    "id": "s43",
    "file": "images/sample/s43.svg",
    "w": 200,
