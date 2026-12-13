@@ -81,7 +81,7 @@
       b.setAttribute('aria-expanded', String(on));
       var open = on || gridOn();
       b.setAttribute('tabindex', open ? '0' : '-1');
-      b.setAttribute('aria-label', (open ? 'Open ' : 'Show ') + p.t + (open ? ' in the viewer' : ''));
+      b.setAttribute('aria-label', (open ? 'Open ' : 'Show ') + (p.t || p.c.toLowerCase() + ' photograph') + (open ? ' in the viewer' : ''));
     });
     centerOn(i, opts.instant);
     var v = visible(), k = v.indexOf(i);
@@ -125,7 +125,7 @@
     rail.innerHTML = order().map(function (i) {
       var p = photos[i];
       return '<li class="slice-item" data-i="' + i + '" data-cat="' + esc(p.c) + '" style="--ar:' + (p.w / p.h).toFixed(4) + '">' +
-        '<button type="button" class="slice" data-i="' + i + '" aria-expanded="false" tabindex="-1" aria-label="Show ' + esc(p.t) + '">' +
+        '<button type="button" class="slice" data-i="' + i + '" aria-expanded="false" tabindex="-1" aria-label="Show ' + esc(p.t || p.c.toLowerCase() + ' photograph') + '">' +
         '<img src="' + esc(p.src) + '" width="' + p.iw + '" height="' + p.ih + '" alt="' + esc(p.alt) + '" decoding="async">' +
         '<span class="v-title" aria-hidden="true">' + esc(p.t) + '</span>' +
         '<span class="cap" aria-hidden="true"><span class="cap-t">' + esc(p.t) + '</span><span class="cap-c">' + esc(p.c) + '</span></span>' +
@@ -223,6 +223,8 @@
     lbImg.alt = p.alt;
     $('#lbPos').textContent = (pos + 1) + ' of ' + list.length;
     $('#lbTitle').textContent = p.t;
+    $('#lbTitle').hidden = !p.t;
+    $('#lbWindow').setAttribute('aria-label', p.t || p.c + ' photograph');
     $('#lbNote').textContent = p.note;
     var rows = [['Subject', p.c], ['Date', fmtDate(p.d)], ['Film type', p.film], ['Camera', p.cam], ['Lens', p.lens], ['Aperture', p.ap], ['Shutter', p.sh], ['Sensitivity', p.iso]];
     $('#lbExif').innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) {
@@ -346,10 +348,10 @@
       (d.items || []).forEach(function (it) {
         if (!it || !safeFile(it.file)) return;
         var w = it.w > 0 ? it.w : 1500, h = it.h > 0 ? it.h : 1000;
-        var p = { id: String(it.id), src: it.file, w: w, h: h, iw: w, ih: h, t: it.t || 'Untitled', c: it.c || 'Uncategorized', note: it.note || '',
+        var p = { id: String(it.id), src: it.file, w: w, h: h, iw: w, ih: h, t: it.t != null ? String(it.t) : '', c: it.c || 'Uncategorized', note: it.note || '',
           d: ISO_DAY.test(it.d || '') ? it.d : '', film: it.film || '',
           cam: it.cam, lens: it.lens, ap: it.ap, sh: it.sh, iso: it.iso };
-        p.alt = p.t + ', ' + p.c.toLowerCase() + ' photograph';
+        p.alt = (p.t ? p.t + ', ' : '') + p.c.toLowerCase() + ' photograph';
         photos.push(p);
       });
       var about = $('#aboutImg');

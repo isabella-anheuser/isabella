@@ -302,6 +302,8 @@ h2 { font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.1; letter-spacing
   transition: opacity .25s;
 }
 .slice[aria-expanded="true"] .v-title { opacity: 0; }
+/* File names stay off the thumbnails; they show once a photograph is selected. */
+.v-title { display: none; }
 .cap {
   position: absolute;
   z-index: 1;
@@ -319,6 +321,7 @@ h2 { font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.1; letter-spacing
 }
 .slice[aria-expanded="true"] .cap { opacity: 1; transition: opacity .35s .3s; }
 .cap-t { font-family: var(--font-display); font-weight: 650; font-size: 1.125rem; letter-spacing: -0.01em; }
+.cap-t { display: none; } /* file names show only in the full-screen viewer */
 .cap-c { font-size: .875rem; opacity: .85; }
 .zoom {
   position: absolute;
@@ -357,7 +360,7 @@ h2 { font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.1; letter-spacing
 .rail[data-view="grid"] .v-title { display: none; }
 .rail[data-view="grid"] .cap, .rail[data-view="grid"] .zoom { opacity: 1; transition: none; }
 .rail[data-view="grid"] .cap { padding: .8rem .9rem; }
-.rail[data-view="grid"] .cap-t { font-size: 1rem; line-height: 1.25; }
+.rail[data-view="grid"] .cap-t { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
 }
@@ -502,6 +505,10 @@ body.has-bar .site-footer { padding-bottom: 6rem; }
 .attr { display: grid; gap: .25rem; min-width: 0; }
 .attr-l { color: var(--muted); font-size: .8125rem; }
 .attr-sel { display: grid; gap: .35rem; min-width: 0; }
+.attr-sel [hidden] { display: none !important; }
+.attr-sel.adding { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+.attr-sel.adding .a-new { grid-column: 1 / -1; }
+.attr-sel.adding .a-ok, .attr-sel.adding .a-x { min-height: 44px; padding: 0 .9rem; }
 .attr select, .attr input[type="text"], .attr input[type="date"] {
   width: 100%;
   min-width: 0;

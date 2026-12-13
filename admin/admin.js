@@ -238,6 +238,7 @@
     vals.forEach(function (v) { h += '<option value="' + esc(v) + '"' + (v === value ? ' selected' : '') + '>' + esc(v) + '</option>'; });
     h += '<option value="__new__">+ New…</option></select>' +
       '<input type="text" class="a-new"' + tag + ' maxlength="40" placeholder="New ' + LABEL[kind].toLowerCase() + '" aria-label="New ' + LABEL[kind].toLowerCase() + '" hidden>' +
+      '<button type="button" class="small-btn a-ok" hidden>Add</button><button type="button" class="small-btn a-x" aria-label="Cancel new ' + LABEL[kind].toLowerCase() + '" hidden>Cancel</button>' +
       '</span></div>';
     return h;
   }
@@ -298,8 +299,13 @@
     var t = e.target;
     if (t.classList.contains('a-sel')) {
       if (t.value === '__new__') {
-        var inp = t.parentNode.querySelector('.a-new');
-        t.hidden = true; inp.hidden = false; inp.focus();
+        var wrap = t.parentNode, inp = wrap.querySelector('.a-new');
+        t.hidden = true; inp.hidden = false;
+        wrap.querySelector('.a-ok').hidden = false; wrap.querySelector('.a-x').hidden = false;
+        wrap.classList.add('adding');
+        inp.setAttribute('data-shown', String(Date.now()));
+        /* Phones close the dropdown after this event and would take focus with it, so focus a moment later. */
+        setTimeout(function () { inp.focus(); }, 120);
         return;
       }
       commitAttr(t, t.value);
@@ -309,16 +315,31 @@
   });
   adminSec.addEventListener('keydown', function (e) {
     if (!e.target.classList.contains('a-new')) return;
-    if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+    if (e.key === 'Enter') { e.preventDefault(); var v = e.target.value.trim(); if (v) { e.target.hidden = true; commitAttr(e.target, v); } }
     else if (e.key === 'Escape') { e.preventDefault(); cancelNew(e.target); }
   });
   adminSec.addEventListener('focusout', function (e) {
     var t = e.target;
     if (!t.classList || !t.classList.contains('a-new') || t.hidden) return;
+    /* A blur right after opening is the phone closing its dropdown, not the person leaving. */
+    if (Date.now() - Number(t.getAttribute('data-shown') || 0) < 700) { setTimeout(function () { if (!t.hidden) t.focus(); }, 0); return; }
+    var to = e.relatedTarget;
+    if (to && to.classList && (to.classList.contains('a-x') || to.classList.contains('a-ok'))) return;
+    /* Leaving the box empty keeps it open; Cancel closes it. */
     var v = t.value.trim();
-    if (!v) { cancelNew(t); return; }
+    if (!v) return;
     t.hidden = true;
     commitAttr(t, v);
+  });
+  adminSec.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.a-ok, .a-x');
+    if (!b) return;
+    var inp = b.parentNode.querySelector('.a-new');
+    if (b.classList.contains('a-x')) { cancelNew(inp); return; }
+    var v = inp.value.trim();
+    if (!v) { inp.focus(); return; }
+    inp.hidden = true;
+    commitAttr(inp, v);
   });
   $('#fixGo').addEventListener('click', function () {
     var n = 0;
@@ -348,7 +369,7 @@
         '<span class="grip" title="Drag to move" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>' +
         '<img src="' + esc(srcFor(p.file)) + '" alt="" width="72" height="72" loading="lazy" decoding="async">' +
         '<div class="tray-fields">' +
-          '<input type="text" class="f-t" id="ft-' + esc(p.id) + '" value="' + esc(p.t) + '" maxlength="80" aria-label="Title, photograph ' + (i + 1) + '">' +
+          '<div class="attr"><span class="attr-l" aria-hidden="true">File name</span><input type="text" class="f-t" id="ft-' + esc(p.id) + '" value="' + esc(p.t) + '" maxlength="80" placeholder="File name" aria-label="File name, photograph ' + (i + 1) + '"></div>' +
           '<div class="tray-attrs">' + attrBlock('c', p.c, 'item', p.id, [], !p.c) + dateBlock(p.d, 'item', p.id, !ISO_DAY.test(p.d || '')) + attrBlock('film', p.film, 'item', p.id, [], !p.film) + '</div>' +
           '<p class="miss"' + (isIncomplete(p) ? '' : ' hidden') + '>' + (isIncomplete(p) ? 'Needs: ' + missingOf(p).join(', ') : '') + '</p>' +
           '<textarea class="f-n" id="fn-' + esc(p.id) + '" rows="2" maxlength="240" aria-label="Note, photograph ' + (i + 1) + '">' + esc(p.note) + '</textarea>' +
@@ -485,7 +506,7 @@
   }
   function niceName(name) {
     var n = String(name || '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-    return n ? n.charAt(0).toUpperCase() + n.slice(1, 80) : 'Untitled';
+    return n ? n.charAt(0).toUpperCase() + n.slice(1) : 'Untitled';
   }
   async function addFiles(files, attrs) {
     if (!files.length) return 0;
