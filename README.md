@@ -31,3 +31,4 @@ Nobody else can edit: saving needs your token, and GitHub rejects anyone without
 - Your photos are public, because the repository is public. Keep GitHub's limits in mind: about 1 GB per repository and per Pages site.
 - Your name and the footer text live in `index.html`. Edit it on GitHub with the pencil icon.
 - A custom domain works. Fill in owner, repository and branch by hand on the admin sign-in form.
+a
